@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}URWURI | Ubuhinzi buva ku isoko mu Rwanda{% endblock %}
+{% block content %}
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+        <h1>{{ t('home.title') }}</h1>
+        <p class="lead">{{ t('home.lead') }}</p>
+        <div class="cta-row">
+          <a href="{{ url_for('farmer_registration') }}" class="btn btn-primary">{{ t('home.cta.primary') }}</a>
+          <a href="{{ url_for('market_place') }}" class="btn btn-secondary">{{ t('home.cta.secondary') }}</a>
+        </div>
+        <ul class="mini-stats">
+          <li><strong>{{ t('home.stat1') }}</strong><span>{{ t('home.stat1.label') }}</span></li>
+          <li><strong>{{ t('home.stat2') }}</strong><span>{{ t('home.stat2.label') }}</span></li>
+          <li><strong>{{ t('home.stat3') }}</strong><span>{{ t('home.stat3.label') }}</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card main">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Ibihingwa bihuza mu Rwanda" />
+        </div>
+        <div class="floating-badge">
+          <span>Umusaruro mushya</span>
+          <strong>Wavuye mu Rwanda</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="eyebrow dark">Kuki URWURI ihari</p>
+        <h2>{{ t('home.section.title') }}</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="icon">🌾</div>
+          <h3>{{ t('home.feature1') }}</h3>
+          <p>{{ t('home.feature1.desc') }}</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon">🤝</div>
+          <h3>{{ t('home.feature2') }}</h3>
+          <p>{{ t('home.feature2.desc') }}</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon">📦</div>
+          <h3>{{ t('home.feature3') }}</h3>
+          <p>{{ t('home.feature3.desc') }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow dark">{{ t('home.who') }}</p>
+        <h2>{{ t('home.who.title') }}</h2>
+        <ul class="check-list">
+          <li>Abahinzi bato</li>
+          <li>Amashyirahamwe</li>
+          <li>Abahinzi ku giti cyabo</li>
+          <li>Amatsinda y'ubuhinzi</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h3>{{ t('home.notice') }}</h3>
+        <ul class="warning-list">
+          <li>Shyiramo amakuru y'ukuri</li>
+          <li>Numero ya telefoni igomba kuba yemerwa</li>
+          <li>Ibiciro bigomba kuba biteye ishema</li>
+          <li>Amakuru y'ibinyoma azakurwaho</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow dark">{{ t('home.market') }}</p>
+        <h2>{{ t('home.market.title') }}</h2>
+      </div>
+      <div class="product-grid">
+        {% for product in products if products %}
+          <article class="product-card">
+            <img src="{{ product.image }}" alt="{{ product.name }}" />
+            <div class="product-body">
+              <div class="product-topline">
+                <span>{{ product.name }}</span>
+                <strong>{{ product.price }}</strong>
+              </div>
+              <p><strong>Akarere:</strong> {{ product.district }}</p>
+              <p><strong>Umuhi:</strong> {{ product.farmer }}</p>
+              <p><strong>Itumanaho:</strong> <a href="tel:{{ product.phone|replace(' ', '') }}">{{ product.phone }}</a></p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container cta-inner">
+      <div>
+        <p class="eyebrow dark">{{ t('home.ready') }}</p>
+        <h2>{{ t('home.ready.title') }}</h2>
+      </div>
+      <div class="cta-row">
+        <a href="{{ url_for('farmer_registration') }}" class="btn btn-primary">{{ t('home.c2a.farmer') }}</a>
+        <a href="{{ url_for('buyer_request') }}" class="btn btn-secondary">{{ t('home.c2a.buyer') }}</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

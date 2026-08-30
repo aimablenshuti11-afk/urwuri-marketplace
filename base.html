@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2e7d32" />
+    <title>{% block title %}URWURI{% endblock %}</title>
+    <meta name="description" content="URWURI ihuza abahinzi n'abaguzi mu Rwanda." />
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}" />
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="{{ url_for('index') }}" class="brand">
+          <img src="{{ url_for('static', filename='logo.svg') }}" alt="URWURI logo" class="brand-logo" />
+          <span>URWURI</span>
+        </a>
+        <button class="nav-toggle" aria-label="Gufungura menu">☰</button>
+        <nav class="main-nav">
+          <a href="{{ url_for('index') }}">{{ t('nav.home') }}</a>
+          {% if session.get('farmer_id') %}
+            <a href="{{ url_for('farmer_dashboard') }}">{{ t('nav.farmer_account') }}</a>
+            <a href="{{ url_for('farmer_registration') }}">{{ t('nav.register') }}</a>
+          {% else %}
+            <a href="{{ url_for('farmer_login') }}">{{ t('nav.farmer_account') }}</a>
+          {% endif %}
+          {% if session.get('buyer_id') %}
+            <a href="{{ url_for('buyer_dashboard') }}">{{ t('nav.buyer_account') }}</a>
+          {% else %}
+            <a href="{{ url_for('buyer_login') }}">{{ t('nav.buyer_account') }}</a>
+          {% endif %}
+          {% if session.get('buyer_id') or session.get('farmer_id') %}
+            <a href="{{ url_for('chat_page') }}">{{ t('nav.messages') }}</a>
+          {% endif %}
+          <a href="{{ url_for('market_place') }}">{{ t('nav.market') }}</a>
+          <a href="{{ url_for('buyer_request') }}">{{ t('nav.buyer') }}</a>
+          <a href="{{ url_for('how_it_works') }}">{{ t('nav.how') }}</a>
+          <a href="{{ url_for('contact_us') }}">{{ t('nav.contact') }}</a>
+          <a href="{{ url_for('admin_dashboard') }}">{{ t('nav.admin') }}</a>
+        </nav>
+
+        <a class="btn btn-secondary" href="{{ url_for('index', lang=t('lang.switch.to')) }}" style="padding: 0.55rem 0.75rem; min-height: 36px; font-size: 0.8rem;">{{ t('lang.switch') }}</a>
+      </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <a href="{{ url_for('index') }}" class="brand brand-footer">
+            <img src="{{ url_for('static', filename='logo.svg') }}" alt="URWURI logo" class="brand-logo" />
+            <span>URWURI</span>
+          </a>
+          <p>Ihuza abahinzi bo mu Rwanda n'abaguzi mu buryo bworoshye kandi bwizewe.</p>
+        </div>
+        <div>
+          <h4>{{ t('footer.quick') }}</h4>
+          <ul>
+            <li><a href="{{ url_for('market_place') }}">{{ t('nav.market') }}</a></li>
+            <li><a href="{{ url_for('how_it_works') }}">{{ t('nav.how') }}</a></li>
+            <li><a href="{{ url_for('contact_us') }}">{{ t('nav.contact') }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{{ t('footer.contact') }}</h4>
+          <ul>
+            <li><a href="mailto:aimablenshuti11@gmail.com">aimablenshuti11@gmail.com</a></li>
+            <li><a href="tel:+250784442502">+250 784 442 502</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> URWURI. {{ t('footer.rights') }}</div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/250784442502?text=Muraho%20URWURI%2C%20ndashaka%20kumenya%20ibijyanye%20n'uburyo%20mukora%20ubucuruzi%20bw'ibihingwa." target="_blank" rel="noreferrer" aria-label="Tuvugishe kuri WhatsApp">WhatsApp</a>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

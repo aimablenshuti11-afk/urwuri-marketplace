@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard y'ubuyobozi | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Dashboard y'ubuyobozi</p>
+      <h1>Reba kwiyandikisha no gusaba ibicuruzwa.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dashboard-actions">
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-secondary">Logout</a>
+      </div>
+      <div class="dashboard-panel">
+        <div class="stats-grid">
+          <div class="stat-box"><span>Kwiyandikisha kubuhinzi</span><strong>{{ farmer_entries|length }}</strong></div>
+          <div class="stat-box"><span>Ubusabe bw'abaguzi</span><strong>{{ buyer_entries|length }}</strong></div>
+          <div class="stat-box"><span>Ubutumwa bwo kuvugana</span><strong>{{ contact_entries|length }}</strong></div>
+          <div class="stat-box"><span>Ibibonekwa byerekanywe</span><strong>{{ view_events|length }}</strong></div>
+        </div>
+
+        <div class="admin-columns">
+          <section class="admin-panel">
+            <h3>Kwiyandikisha kubuhinzi</h3>
+            {% if farmer_entries %}
+              {% for entry in farmer_entries %}
+                <div class="admin-item">
+                  <strong>{{ entry.payload.get('farm_name') or 'Umuhinzi' }}</strong>
+                  <p>{{ entry.payload.get('full_name') or '' }}</p>
+                  <small>{{ entry.payload.get('phone_number') or '' }}</small>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="empty-text">Nta kwiyandikisha kubuhinzi.</p>
+            {% endif %}
+          </section>
+
+          <section class="admin-panel">
+            <h3>Ubusabe bw'abaguzi</h3>
+            {% if buyer_entries %}
+              {% for entry in buyer_entries %}
+                <div class="admin-item">
+                  <strong>{{ entry.payload.get('product_needed') or 'Ubusabe' }}</strong>
+                  <p>{{ entry.payload.get('full_name') or '' }}</p>
+                  <small>{{ entry.payload.get('quantity_required') or '' }}</small>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="empty-text">Nta busabe bw'abaguzi.</p>
+            {% endif %}
+          </section>
+
+          <section class="admin-panel">
+            <h3>Ubutumwa bwo kuvugana</h3>
+            {% if contact_entries %}
+              {% for entry in contact_entries %}
+                <div class="admin-item">
+                  <strong>{{ entry.payload.get('subject') or 'Ubutumwa' }}</strong>
+                  <p>{{ entry.payload.get('full_name') or '' }}</p>
+                  <small>{{ entry.payload.get('email') or '' }}</small>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="empty-text">Nta butumwa bwo kuvugana.</p>
+            {% endif %}
+          </section>
+        </div>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>Viewer activity</h3>
+          {% if view_events %}
+            {% for view in view_events %}
+              <div class="admin-item">
+                <strong>{{ view.viewer_name or 'Visitor' }}</strong>
+                <p>{{ view.viewer_role|capitalize }} viewed {{ view.product_name or 'a farmer profile' }} of {{ view.farmer_name or 'a farmer' }}</p>
+                <small>{{ view.created_at[:10] if view.created_at else 'Recently' }}</small>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">No product or profile views yet.</p>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Isoko | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Isoko rya URWURI</p>
+      <h1>{{ t('market.hero') }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="market-toolbar">
+        <div class="search-box">
+          <input type="text" id="market-search" placeholder="{{ t('market.search') }}" />
+        </div>
+        <a href="{{ url_for('farmer_registration') }}" class="btn btn-primary">{{ t('market.sell') }}</a>
+      </div>
+
+      <div class="product-grid large-grid" id="product-grid">
+        {% for product in products %}
+          <article class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}">
+              <img src="{{ product.image }}" alt="{{ product.name }}" />
+            </a>
+            <div class="product-body">
+              <div class="product-topline">
+                <span>{{ product.name }}</span>
+                <strong>{{ product.price }}</strong>
+              </div>
+              <p><strong>{{ t('market.district') }}:</strong> {{ product.district }}</p>
+              <p><strong>{{ t('market.farmer') }}:</strong> {{ product.farmer }}</p>
+              <p><strong>{{ t('market.contact') }}:</strong> <a href="tel:{{ product.phone|replace(' ', '') }}">{{ product.phone }}</a></p>
+              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary" style="margin-top:0.5rem;">{{ t('market.details') }}</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

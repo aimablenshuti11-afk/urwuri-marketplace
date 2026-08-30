@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Farmer Account | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Farmer account</p>
+      <h1>Welcome, {{ user.full_name }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dashboard-actions">
+        <a href="{{ url_for('farmer_registration') }}" class="btn btn-primary">New farmer listing</a>
+        <a href="{{ url_for('farmer_logout') }}" class="btn btn-secondary">Logout</a>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="profile-header" style="display:flex; align-items:center; gap:1rem; margin-bottom: 1.5rem;">
+          {% if profile_picture %}
+            <img src="{{ profile_picture }}" alt="{{ user.full_name }} profile" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:3px solid #c6f6d5;" />
+          {% endif %}
+          <div>
+            <strong style="display:block; font-size:1.2rem;">{{ user.full_name }}</strong>
+            <span style="color:#475467;">{{ user.username }}</span>
+          </div>
+        </div>
+
+        {% if error %}
+          <p class="form-status" style="color: #b42318; margin-bottom: 1rem;">{{ error }}</p>
+        {% endif %}
+
+        {% if success %}
+          <p class="form-status" style="color: #027a48; margin-bottom: 1rem;">{{ success }}</p>
+        {% endif %}
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>My listings</span><strong>{{ entries|length }}</strong></div>
+          <div class="stat-box"><span>My products</span><strong>{{ products|length }}</strong></div>
+          <div class="stat-box"><span>Farm</span><strong>{{ user.farm_name or 'Not set' }}</strong></div>
+          <div class="stat-box"><span>Phone</span><strong>{{ user.phone_number or 'Not set' }}</strong></div>
+        </div>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>Post a new product</h3>
+          <form method="post" enctype="multipart/form-data" class="form-card" style="padding: 0; box-shadow: none; border: 1px solid #e4e7ec;">
+            <div class="field-row two-col-fields">
+              <label>
+                Product name
+                <input type="text" name="product_name" placeholder="e.g. Fresh maize" required />
+              </label>
+              <label>
+                Price
+                <input type="text" name="price" placeholder="e.g. RWF 600/kg" required />
+              </label>
+            </div>
+
+            <div class="field-row two-col-fields">
+              <label>
+                District
+                <input type="text" name="district" value="{{ user.district or '' }}" placeholder="District" />
+              </label>
+              <label>
+                Quantity
+                <input type="text" name="quantity" placeholder="e.g. 300 kg" />
+              </label>
+            </div>
+
+            <div class="field-row two-col-fields">
+              <label>
+                Category
+                <input type="text" name="category" placeholder="e.g. Vegetables" />
+              </label>
+              <label>
+                Product image
+                <input type="file" name="image" accept="image/*" required />
+              </label>
+            </div>
+
+            <label>
+              Description
+              <textarea rows="3" name="description" placeholder="Describe the product quality, freshness, and packaging"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary full-width">Post product</button>
+          </form>
+        </section>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>My farmer registrations</h3>
+          {% if entries %}
+            {% for entry in entries %}
+              <div class="admin-item">
+                <strong>{{ entry.payload.get('farm_name') or 'Farm listing' }}</strong>
+                <p>{{ entry.payload.get('crop_type') or 'Produce' }} • {{ entry.payload.get('quantity_available') or '' }}</p>
+                <small>{{ entry.payload.get('created_at') or '' }}</small>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">You have not created any farmer listings yet.</p>
+          {% endif %}
+        </section>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>My posted products</h3>
+          {% if products %}
+            {% for product in products %}
+              <div class="admin-item">
+                <strong>{{ product.name }}</strong>
+                <p>{{ product.price }} • {{ product.quantity or 'Available' }}</p>
+                <small>{{ product.district }} • {{ product.category or 'General' }}</small>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">You have not posted any product yet.</p>
+          {% endif %}
+        </section>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>Who viewed my profile/products</h3>
+          {% if farmer_views %}
+            {% for view in farmer_views %}
+              <div class="admin-item">
+                <strong>{{ view.viewer_name or 'Visitor' }}</strong>
+                <p>{{ view.viewer_role|capitalize }} viewed {{ view.product_name or 'your profile' }}</p>
+                <small>{{ view.created_at[:10] if view.created_at else 'Recently' }}</small>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">No one has viewed your products or profile yet.</p>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

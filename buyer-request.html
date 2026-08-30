@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Ubusabe bw'abaguzi | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Ubusabe bw'abaguzi</p>
+      <h1>Ukeneye ibihingwa byinshi cyangwa igihingwa runaka?</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-copy">
+        <h2>Uko bigenda kubaguzi</h2>
+        <ol class="check-list">
+          <li>Ohereza ubusabe bwawe bufite igihingwa n'umubare</li>
+          <li>Vuga aho ushaka ibihingwa cyangwa ibikenewe mu gutwara</li>
+          <li>Itsinda ryacu cyangwa abahinzi bazakubwira direct ku bijyanye no kugurisha</li>
+        </ol>
+        <div class="note-box">
+          <h3>Ubusabe bw'abaguzi b'ibihingwa byinshi</h3>
+          <p>Ku bintu byinshi, itsinda ryacu rihuza abaguzi n'abahinzi benshi kugira ngo basangire ibikenewe.</p>
+        </div>
+      </div>
+
+      <form class="form-card" method="POST" action="{{ url_for('buyer_request') }}">
+        <label>
+          Amazina yose
+          <input type="text" name="full_name" placeholder="Amazina yawe" required />
+        </label>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Numero ya telefoni
+            <input type="tel" name="phone_number" placeholder="+250..." required />
+          </label>
+          <label>
+            Imeyili
+            <input type="email" name="email" placeholder="we@email.com" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Umusaruro ushaka
+            <input type="text" name="product_needed" placeholder="Urugero: ingano, ibishyimbo, ibiribwa" required />
+          </label>
+          <label>
+            Umubare ushaka
+            <input type="text" name="quantity_required" placeholder="Urugero: 500 kg" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Akarere ushaka
+            <input type="text" name="preferred_district" placeholder="Akarere" />
+          </label>
+          <label>
+            Igihe cyo kohereza
+            <input type="text" name="delivery_timeline" placeholder="Urugero: mu byumweru 2" />
+          </label>
+        </div>
+
+        <label>
+          Ibisobanuro by'inyongera
+          <textarea rows="5" name="additional_details" placeholder="Tugireho ubuziranenge, igiciro, n'ibikenewe mu gutwara"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary full-width">Ohereza ubusabe</button>
+        {% if submitted %}
+          <p class="form-status" aria-live="polite">Urakoze! Ubusabe bwawe bwakiriwe neza.</p>
+        {% endif %}
+
+        <div class="or-divider"><span>cyangwa</span></div>
+        <a class="btn btn-secondary full-width" href="https://docs.google.com/forms/d/e/1FAIpQLSeSqdan1CW9XDKbT95vrPilJ2asZwXwOQWLaaA0Ddl-F0bmRQ/viewform?embedded=true" target="_blank" rel="noreferrer">Kuzuza Google Form</a>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

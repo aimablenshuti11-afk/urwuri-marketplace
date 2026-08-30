@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Messages | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Messages</p>
+      <h1>Chat with farmers and buyers</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <h3>Conversations</h3>
+          {% if threads %}
+            {% for thread in threads %}
+              <a href="{{ url_for('chat_page', user_id=thread.user_id, role=thread.role) }}" class="chat-thread {% if selected_user and selected_user.id == thread.user_id and selected_role == thread.role %}active{% endif %}">
+                <strong>{{ thread.name }}</strong>
+                <span>{{ thread.role|capitalize }}</span>
+                <small>{{ thread.message[:40] }}{% if thread.message|length > 40 %}...{% endif %}</small>
+              </a>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">No messages yet. Start a conversation from a product page.</p>
+          {% endif %}
+        </aside>
+
+        <div class="chat-panel">
+          {% if selected_user %}
+            <div class="chat-header">
+              <h3>Chat with {{ selected_user.full_name or selected_user.username }}</h3>
+              <span>{{ selected_role|capitalize }}</span>
+            </div>
+
+            <div class="chat-messages">
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="chat-message {% if message.sender_id == user.id and message.sender_role == current_role %}mine{% endif %}">
+                    <strong>{{ 'You' if message.sender_id == user.id and message.sender_role == current_role else (message.sender_role|capitalize) }}</strong>
+                    <p>{{ message.message }}</p>
+                    <small>{{ message.created_at[:16].replace('T', ' ') }}</small>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <p class="empty-text">Start the conversation.</p>
+              {% endif %}
+            </div>
+
+            <form method="post" class="chat-form">
+              <input type="hidden" name="user_id" value="{{ selected_user.id }}" />
+              <input type="hidden" name="role" value="{{ selected_role }}" />
+              <textarea name="message" rows="3" placeholder="Write your message here..." required></textarea>
+              <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+          {% else %}
+            <div class="chat-empty">
+              <p>Select a conversation to start messaging.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

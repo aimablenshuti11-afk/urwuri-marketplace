@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://urwuri-rwanda.com/sitemap.xml

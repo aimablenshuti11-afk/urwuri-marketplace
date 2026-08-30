@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}Kwiyandikisha kubuhinzi | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Kwiyandikisha kubuhinzi</p>
+      <h1>Andika ibihingwa byawe uhure n'abaguzi directly.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-copy">
+        <h2>Ni nde ashobora kwiyandikisha?</h2>
+        <ul class="check-list">
+          <li>Abahinzi bato</li>
+          <li>Amashyirahamwe</li>
+          <li>Abahinzi ku giti cyabo</li>
+          <li>Amatsinda y'ubuhinzi</li>
+        </ul>
+        <div class="note-box">
+          <h3>Icyitonderwa</h3>
+          <p>Uzuza amakuru yawe neza kugira ngo abaguzi babashobore kuguhamagara byoroshye. Amakuru atari nyayo azakurwaho.</p>
+        </div>
+      </div>
+
+      <form class="form-card" method="POST" action="{{ url_for('farmer_registration') }}">
+        <div class="field-row two-col-fields">
+          <label>
+            Amazina yose
+            <input type="text" name="full_name" placeholder="Andika amazina yawe" required />
+          </label>
+          <label>
+            Numero ya telefoni
+            <input type="tel" name="phone_number" placeholder="+250..." required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Akarere
+            <input type="text" name="district" placeholder="Akarere" required />
+          </label>
+          <label>
+            Umurenge
+            <input type="text" name="sector" placeholder="Umurenge" required />
+          </label>
+        </div>
+
+        <label>
+          Izina ry'ubutaka cyangwa kiruganda
+          <input type="text" name="farm_name" placeholder="Izina ry'ubutaka / kibuga" required />
+        </label>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Ubwoko bw'igihingwa
+            <input type="text" name="crop_type" placeholder="Urugero: Masi, ibitoki, ibiribwa" required />
+          </label>
+          <label>
+            Umubare uriho
+            <input type="text" name="quantity_available" placeholder="Urugero: 300 kg" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Igiciro cyitezwe
+            <input type="text" name="expected_price" placeholder="Igiciro cya RWF ku ngingo" required />
+          </label>
+          <label>
+            Igihe cyo gusarura
+            <input type="text" name="harvest_period" placeholder="Ukwezi cyangwa igihe" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            First month fee
+            <input type="text" value="2000 RWF" readonly />
+          </label>
+          <label>
+            Monthly platform fee
+            <input type="text" name="monthly_platform_fee" placeholder="e.g. 5000 RWF" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Payment status
+            <select name="payment_status" required>
+              <option value="">Select status</option>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label>
+            Payment method
+            <select name="payment_method" required>
+              <option value="">Select payment method</option>
+              <option value="airtel_money">Airtel Money</option>
+              <option value="mtn_mobile_money">MTN Mobile Money</option>
+              <option value="bank_payment">Bank Payment / E-cash</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Ibisobanuro by'ibihingwa
+          <textarea rows="4" name="product_description" placeholder="Sobanura ibihingwa byawe, ubuziranenge, n'ubwoko bwo gushyira mu bintu"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary full-width">Kwiyandikisha ubu</button>
+        {% if submitted %}
+          <p class="form-status" aria-live="polite">Urakoze! Kwiyandikisha kwawe byakiriwe neza.</p>
+        {% endif %}
+
+        <div class="or-divider"><span>cyangwa</span></div>
+        <a class="btn btn-secondary full-width" href="https://docs.google.com/forms/d/e/1FAIpQLSeSqdan1CW9XDKbT95vrPilJ2asZwXwOQWLaaA0Ddl-F0bmRQ/viewform?embedded=true" target="_blank" rel="noreferrer">Koresha Google Form</a>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

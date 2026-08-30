@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Buyer Login | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-copy">
+        <h2>Buyer login</h2>
+        <p>Sign in to view your activity, product visits, and buyer dashboard.</p>
+      </div>
+
+      <form class="form-card" method="post">
+        <label>
+          Username or email
+          <input type="text" name="identifier" placeholder="Enter your username or email" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Your password" required />
+        </label>
+
+        {% if error %}
+          <p class="form-status" style="color: #b42318;">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary full-width">Login as buyer</button>
+        <p class="text-muted">No account yet? <a href="{{ url_for('buyer_signup') }}">Create a buyer account</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

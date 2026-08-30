@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Buyer Sign Up | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-copy">
+        <h2>{{ 'Create buyer account' if lang == 'en' else 'Kurema konti y’umuguzi' }}</h2>
+        <p>{{ 'Open a buyer account to follow products, track viewing activity, and manage your market requests.' if lang == 'en' else 'Fungura konti y’umuguzi kugira ngo ukurikire ibihingwa, ugenzure ibiboneye, kandi ukurikirane ibyifuzo byo kuri isoko.' }}</p>
+      </div>
+
+      <form class="form-card" method="post">
+        <div class="field-row two-col-fields">
+          <label>
+            Full name
+            <input type="text" name="full_name" placeholder="Your full name" required />
+          </label>
+          <label>
+            Username
+            <input type="text" name="username" placeholder="Choose username" required />
+          </label>
+        </div>
+
+        <div class="field-row two-col-fields">
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone_number" placeholder="+250..." />
+          </label>
+        </div>
+
+        <label>
+          District
+          <input type="text" name="district" placeholder="District" />
+        </label>
+
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Create a strong password" required />
+        </label>
+
+        {% if error %}
+          <p class="form-status" style="color: #b42318;">{{ error }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary full-width">Create buyer account</button>
+        <p class="text-muted">Already have an account? <a href="{{ url_for('buyer_login') }}">Login here</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

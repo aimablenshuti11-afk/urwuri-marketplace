@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Buyer Dashboard | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Buyer account</p>
+      <h1>Welcome, {{ user.full_name }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dashboard-actions">
+        <a href="{{ url_for('market_place') }}" class="btn btn-primary">Browse products</a>
+        <a href="{{ url_for('buyer_logout') }}" class="btn btn-secondary">Logout</a>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="stats-grid">
+          <div class="stat-box"><span>Seen product visits</span><strong>{{ buyer_views|length }}</strong></div>
+          <div class="stat-box"><span>District</span><strong>{{ user.district or 'Not set' }}</strong></div>
+          <div class="stat-box"><span>Phone</span><strong>{{ user.phone_number or 'Not set' }}</strong></div>
+        </div>
+
+        <section class="admin-panel" style="margin-top: 1.5rem;">
+          <h3>My viewing activity</h3>
+          {% if buyer_views %}
+            {% for view in buyer_views %}
+              <div class="admin-item">
+                <strong>{{ view.product_name or 'Product' }}</strong>
+                <p>Viewed from {{ view.farmer_name or 'a farmer' }} on {{ view.created_at[:10] if view.created_at else 'recently' }}</p>
+                <small>{{ view.viewer_role|capitalize }} visit</small>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="empty-text">You have not viewed any products yet.</p>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

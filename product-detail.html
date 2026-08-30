@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="section">
+    <div class="container" style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:2rem; align-items:start;">
+      <div class="form-card" style="padding:0; overflow:hidden;">
+        <img src="{{ product.image }}" alt="{{ product.name }}" style="width:100%; height:420px; object-fit:cover; display:block;" />
+      </div>
+
+      <div class="form-card">
+        <p class="eyebrow">Product detail</p>
+        <h2>{{ product.name }}</h2>
+        <h3 style="color:#0d8d5e; margin:0.5rem 0;">{{ product.price }}</h3>
+
+        <p><strong>District:</strong> {{ product.district }}</p>
+        <p><strong>Farmer:</strong> {{ product.farmer }}</p>
+        <p><strong>Phone:</strong> <a href="tel:{{ product.phone|replace(' ', '') }}">{{ product.phone }}</a></p>
+        {% if product.quantity %}<p><strong>Quantity:</strong> {{ product.quantity }}</p>{% endif %}
+        {% if product.category %}<p><strong>Category:</strong> {{ product.category }}</p>{% endif %}
+        {% if product.description %}<p><strong>Description:</strong> {{ product.description }}</p>{% endif %}
+        <p><strong>Views:</strong> {{ product_view_count }}</p>
+
+        {% if seller %}
+          <div style="margin-top:1rem;">
+            <a href="{{ url_for('chat_page', user_id=seller.id, role='farmer') }}" class="btn btn-primary full-width">Chat with seller</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

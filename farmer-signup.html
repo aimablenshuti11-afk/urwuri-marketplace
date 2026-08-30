@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farmer Sign Up | URWURI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="{{ url_for('index') }}" class="brand">
+          <span class="brand-mark">U</span>
+          <span>URWURI</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container form-layout">
+          <div class="form-copy">
+            <h2>Create farmer account</h2>
+            <p>Open your personal farmer account so your ownership, listings, and subscriptions remain linked to you.</p>
+          </div>
+
+          <form class="form-card" method="post" enctype="multipart/form-data">
+            <div class="field-row two-col-fields">
+              <label>
+                Full name
+                <input type="text" name="full_name" placeholder="Your full name" required />
+              </label>
+              <label>
+                Username
+                <input type="text" name="username" placeholder="Choose username" required />
+              </label>
+            </div>
+
+            <div class="field-row two-col-fields">
+              <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Phone number
+                <input type="tel" name="phone_number" placeholder="+250..." />
+              </label>
+            </div>
+
+            <div class="field-row two-col-fields">
+              <label>
+                District
+                <input type="text" name="district" placeholder="District" />
+              </label>
+              <label>
+                Sector
+                <input type="text" name="sector" placeholder="Sector" />
+              </label>
+            </div>
+
+            <label>
+              Farm name
+              <input type="text" name="farm_name" placeholder="Farm or cooperative name" />
+            </label>
+
+            <label>
+              Profile picture
+              <input type="file" name="profile_picture" accept="image/*" required />
+            </label>
+
+            <label>
+              Password
+              <input type="password" name="password" placeholder="Create a strong password" required />
+            </label>
+
+            {% if error %}
+              <p class="form-status" style="color: #b42318;">{{ error }}</p>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary full-width">Create account</button>
+            <p class="text-muted">Already have an account? <a href="{{ url_for('farmer_login') }}">Login here</a></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

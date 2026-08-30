@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Tuvugishe | URWURI{% endblock %}
+{% block content %}
+<main>
+  <section class="page-hero small-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Tuvugishe</p>
+      <h1>Ufite ikibazo? Turahari kubufasha.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="icon">✉️</div>
+          <h3>Ibibazo rusange</h3>
+          <p>Email: <a href="mailto:aimablenshuti11@gmail.com">aimablenshuti11@gmail.com</a></p>
+          <p>Téléphone/WhatsApp: <a href="tel:+250784442502">+250 784 442 502</a></p>
+        </article>
+        <article class="feature-card">
+          <div class="icon">🌾</div>
+          <h3>Gufasha abahinzi</h3>
+          <p>Hah: Karongi / Bwishyura</p>
+          <p>Turashobora gufasha gushyira ibihingwa byawe mu isoko no ku telefone niba utarifite interineti.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon">📦</div>
+          <h3>Ubusabe bw'abaguzi b'ibihingwa byinshi</h3>
+          <p>Vugana n'itsinda ryacu: <a href="tel:+250784442502">+250 784 442 502</a></p>
+          <p>Duhuza abaguzi n'abahinzi benshi kugira ngo bahuze ibikenewe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg">
+    <div class="container form-layout">
+      <div class="form-copy">
+        <h2>Twandikire ubutumwa</h2>
+        <p>Waba umuhinzi cyangwa umuguzi, turiteguye kukufasha gushyira ibihingwa mu isoko, gushaka ibicuruzwa, cyangwa kubonana n'abahinzi bakwiriye.</p>
+        <div class="note-box">
+          <h3>Igihe cy'igisubizo</h3>
+          <p>Dusubiza vuba muri gahunda y'akazi.</p>
+        </div>
+      </div>
+
+      <form class="form-card" method="POST" action="{{ url_for('contact_us') }}">
+        <label>
+          Amazina yose
+          <input type="text" name="full_name" placeholder="Amazina yawe" required />
+        </label>
+        <div class="field-row two-col-fields">
+          <label>
+            Imeyili
+            <input type="email" name="email" placeholder="we@email.com" required />
+          </label>
+          <label>
+            Telefoni
+            <input type="tel" name="phone" placeholder="+250..." />
+          </label>
+        </div>
+        <label>
+          Insanganyamatsiko
+          <input type="text" name="subject" placeholder="Ibyo bihari?" required />
+        </label>
+        <label>
+          Ubutumwa
+          <textarea rows="5" name="message" placeholder="Andika ubutumwa bwawe" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Ohereza ubutumwa</button>
+        {% if submitted %}
+          <p class="form-status" aria-live="polite">Urakoze! Ubutumwa bwawe bwakiriwe neza.</p>
+        {% endif %}
+
+        <div class="or-divider"><span>cyangwa</span></div>
+        <a class="btn btn-secondary full-width" href="https://docs.google.com/forms/d/e/1FAIpQLSeSqdan1CW9XDKbT95vrPilJ2asZwXwOQWLaaA0Ddl-F0bmRQ/viewform?embedded=true" target="_blank" rel="noreferrer">Fungura Google Form</a>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}
